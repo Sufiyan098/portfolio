@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Full Stack AI Roadmap – 3-Year Plan</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Helvetica+Now+Display:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+  <div class="app">
+    <header class="w-full">
+      <div class="flex gap-3 items-center">
+        <i class="fa-regular fa-brain " style="color:#E53935;font-size: 23.5px;"></i> <h1>Full Stack AI Roadmap – 3-Year Plan</h1>
+      </div>
+
+    <div class="hamburger">
+  <i class="fas fa-bars" style="font-size: 30px;"></i>
+</div>
+
+<!-- Drawer + overlay -->
+<div id="overlay" class="fixed inset-0 bg-black = hidden z-40" style="opacity: 0.3;"></div>
+
+<div id="drawer" class="fixed top-0 right-0 h-full w-64 bg-white shadow-lg transform translate-x-full transition-transform duration-300 z-50 p-3">
+  <div class="p-4 flex justify-between items-center">
+    <h2 class="font-bold text-lg">Menu</h2>
+    <button id="closeDrawer" class="text-gray-700 text-xl">&times;</button>
+  </div>
+   <div class="row row2">
+        <div
+          class="w-11 h-11 rounded-full flex items-center justify-center bg-zinc-800 border border-[#3F3F46] text-gray-200 mr-3">
+          <i class="fa-regular fa-user" aria-hidden="true"></i>
+          <span class="sr-only">User</span>
+        </div>
+        <div class="relative inline-block text-left">
+          <button id="dropdownButton2" class="inline-flex btn justify-between items-center focus:outline-none">
+            <span class="flex items-center gap-2">
+              <i class="far fa-moon "></i> Dark
+            </span>
+            <i class="fa-solid fa-chevron-down ml-2 text-gray-500"></i>
+          </button>
+
+          <div id="dropdownMenu2" class="hidden absolute z-10 mt-2 w-full min-w-max">
+            <ul class="py-1">
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="dark">
+                Dark <i class="far fa-moon "></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="light">
+                Light <i class="far fa-sun "></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="ocean">
+                Ocean <i class="fas fa-water"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="sunset">
+                Sunset <i class="fas fa-cloud-sun"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="forest">
+                Forest <i class="fas fa-tree"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="royal">
+                Royal <i class="fas fa-crown"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="cyber">
+                Cyber <i class="fas fa-bolt"></i>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <button id="exportBtn" class="btn icon">Export</button>
+  <button id="notesBtn" class="btn">Notes</button>
+        <label class="btn icon ghost" for="importFile">Import</label>
+        <input id="importFile" type="file" accept="application/json" style="display: none" />
+
+
+        <button type="button" id="resetBtn2" class="buttonreset">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-repeat"
+            viewBox="0 0 16 16">
+            <path
+              d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z">
+            </path>
+            <path fill-rule="evenodd"
+              d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z">
+            </path>
+          </svg>
+          Reset
+        </button>
+
+      </div>
+
+</div>
+<div class="row ">
+        <div
+          class="w-11 h-11 rounded-full flex items-center justify-center bg-zinc-800 border border-[#3F3F46] text-gray-200 mr-3">
+          <i class="fa-regular fa-user" aria-hidden="true"></i>
+          <span class="sr-only">User</span>
+        </div>
+        <div class="relative inline-block text-left">
+          <button id="dropdownButton" class="inline-flex btn justify-between items-center focus:outline-none">
+            <span class="flex items-center gap-2">
+              <i class="far fa-moon "></i> Dark
+            </span>
+            <i class="fa-solid fa-chevron-down ml-2 text-gray-500"></i>
+          </button>
+
+          <div id="dropdownMenu" class="hidden absolute z-10 mt-2 w-full min-w-max">
+            <ul class="py-1">
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="dark">
+                Dark <i class="far fa-moon "></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="light">
+                Light <i class="far fa-sun "></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="ocean">
+                Ocean <i class="fas fa-water"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="sunset">
+                Sunset <i class="fas fa-cloud-sun"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="forest">
+                Forest <i class="fas fa-tree"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="royal">
+                Royal <i class="fas fa-crown"></i>
+              </li>
+              <li class="px-4 py-2 cursor-pointer flex items-center justify-between" data-value="cyber">
+                Cyber <i class="fas fa-bolt"></i>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Reset confirmation modal -->
+        <div id="resetModal" class="card hidden" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:70;">
+          <div style="max-width:480px;width:100%;padding:18px;border-radius:12px;">
+            <div class="head">
+              <h2>Reset progress?</h2>
+              <button id="closeResetModal" class="btn ghost"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="body">
+              <p style="margin-bottom:12px;color:var(--muted);">Do you want to reset your progress? This will clear all saved tasks and notes.</p>
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button id="cancelReset" class="btn ghost">No</button>
+                <button id="confirmReset" class="btn">Yes, reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="exportBtn" class="btn icon">Export</button>
+  <button id="notesBtn2" class="btn">Notes</button>
+        <label class="btn icon ghost" for="importFile">Import</label>
+        <input id="importFile" type="file" accept="application/json" style="display: none" />
+
+
+        <button type="button" id="resetBtn" class="buttonreset">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-repeat"
+            viewBox="0 0 16 16">
+            <path
+              d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41zm-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9z">
+            </path>
+            <path fill-rule="evenodd"
+              d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5.002 5.002 0 0 0 8 3zM3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9H3.1z">
+            </path>
+          </svg>
+          Reset
+        </button>
+
+        <!-- <button  class="btn ghost">Reset</button> -->
+      </div>
+    </header>
+
+  <div class="grid">
+      <!-- Left: Calendar + Tasks -->
+      <div class="col">
+        <div class="card" id="calCard">
+          <div class="head">
+            <h2 id="monthTitle">Month</h2>
+            <div class="row">
+              <button id="toggleWeekView" class="btn ghost" title="Toggle week view">
+                <i class="fa-solid fa-calendar-week"></i>
+              </button>
+              <button id="prevMonth" class="btn ">
+                <i class="fa-solid fa-chevron-left "></i>
+              </button>
+
+              <button id="nextMonth" class="btn ">
+                <i class="fa-solid fa-chevron-right "></i>
+              </button>
+            </div>
+          </div>
+          <div class="body">
+            <!-- Month View -->
+            <div id="monthViewContainer" style="display:block;">
+              <div class="cal-grid" id="dowRow"></div>
+            <div class="cal-grid" id="calGrid"></div>
+            </div>
+            
+            <!-- Week View -->
+            <div id="weekViewContainer" style="display:none;">
+              <div style="display:flex;gap:8px;margin-bottom:12px;justify-content:center;">
+                <button id="prevWeek" class="btn"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+                <span id="weekRangeDisplay" style="font-weight:600;flex:1;text-align:center;padding:8px;"></span>
+                <button id="nextWeek" class="btn">Next <i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+              <div id="weekGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <div class="head">
+            <h2 id="taskTitle">Tasks</h2>
+            <div class="row">
+              <button id="dayNotesBtn" class="btn ghost" title="View notes for selected day"><i class="fa-regular fa-note-sticky"></i>&nbsp;Notes</button>
+              <button id="completeAll" class="btn">Complete all</button>
+              <button id="clearChecks" class="btn ghost">Clear</button>
+            </div>
+          </div>
+          <div class="body">
+            <div id="taskList" class="stack" style="display: flex; flex-direction: column; gap: 10px"></div>
+            <div class="add-row">
+              <input id="customInput" type="text" placeholder="Add a custom task…" />
+              <button id="addCustom" class="btn " >Add</button>
+            </div>
+            <small class="muted pt-3 block">Daily structure: <span class="pill">LEARN</span>
+              <span class="pill">DO</span> <span class="pill">BUILD</span>
+              <span class="pill">PROJECT</span></small>
+          </div>
+        </div>
+        <!-- Day-specific Notes modal -->
+        <div id="dayNotesModal" class="card hidden" style="position:fixed;inset:10% 8%;z-index:80;max-width:820px;margin:auto;border-radius:12px;">
+          <div class="head">
+            <h2>Notes for <span id="dayNotesDate">—</span></h2>
+            <div class="row">
+              <button id="saveDayNote" class="btn">Save</button>
+              <button id="deleteDayNote" class="btn ghost">Delete</button>
+              <button id="closeDayNote" class="btn ghost"><i class="fa-solid fa-times"></i></button>
+            </div>
+          </div>
+          <div class="body" style="height:68%;display:flex;flex-direction:column;">
+            <textarea id="dayNotesTextarea" placeholder="Write your notes for this date..." style="flex:1;resize:vertical;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--brand);color:var(--sub);font-size:14px;line-height:1.5;"></textarea>
+            <div style="margin-top:12px;text-align:right;color:var(--muted);font-size:12px;">Notes are saved locally on this device.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Progress + Guide -->
+      <div class="col">
+        <div class="card">
+          <div class="head">
+            <h2>Overall Progress</h2>
+          </div>
+          <div class="body progress-wrap">
+            <div class="prog">
+              <span id="overallBar" style="width: 0%"></span>
+            </div>
+            <div><strong id="overallNums">0 done • 0%</strong></div>
+            <small class="muted">Estimate based on 4 base tasks per day for 3 years (not
+              counting your custom tasks).</small>
+          </div>
+        </div>
+
+        <!-- Streak feature removed -->
+
+        <!-- Study Resources -->
+        <div class="card" style="margin-top: 16px">
+          <div class="head">
+            <h2>Study Resources</h2>
+          </div>
+          <div class="body">
+            <!-- Add Resource Form -->
+            <div id="addResourceForm" style="display:none;padding:12px;background:rgba(255,255,255,0.02);border-radius:8px;border:1px solid var(--border);margin-bottom:12px;">
+              <input id="studyTitle" type="text" placeholder="Resource name (e.g., Python Basics, NLP Tutorial)" style="width:100%;margin-bottom:8px;padding:8px;border-radius:6px;border:1px solid var(--border);background:var(--brand);color:var(--sub);font-size:14px;" />
+              <input id="studyUrl" type="text" placeholder="Paste YouTube, edX, Coursera, Udemy, or any course link..." style="width:100%;margin-bottom:8px;padding:8px;border-radius:6px;border:1px solid var(--border);background:var(--brand);color:var(--sub);font-size:14px;" />
+              <div style="display:flex;gap:8px;">
+                <button id="saveStudyResource" class="btn" style="flex:1;">Save Resource</button>
+                <button id="cancelStudyForm" class="btn ghost" style="flex:1;">Cancel</button>
+              </div>
+            </div>
+            
+            <!-- Add Button (shown when form is hidden) -->
+            <button id="toggleAddForm" class="btn" style="width:100%;margin-bottom:12px;">+ Add Resource</button>
+            
+            <!-- Resources List -->
+            <div id="studyList" class="study-list" style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto;padding-right:6px;"></div>
+            
+            <!-- Empty State -->
+            <div id="studyEmpty" style="display:none;text-align:center;padding:20px;color:var(--muted);">
+              <div style="font-size:32px;margin-bottom:8px;">📚</div>
+              <small>No resources yet. Add one to get started!</small>
+            </div>
+            
+            <small class="muted block mt-3">Supports: YouTube ▶️ | edX 📚 | Coursera 🎓 | Udemy 💻 | Khan Academy ✏️ | freeCodeCamp ⚙️ | and any other learning platform. Click to open in the planner.</small>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px">
+          <div class="head">
+            <h2>How it schedules your days</h2>
+          </div>
+          <div class="body">
+            <div class="border-b border-zinc-600">
+              <button class="w-full flex justify-between items-center py-4 text-left font-semibold accordion-header"
+                data-target="#weeklyRhythm">
+                <span>Weekly rhythm</span>
+                <i class="fas fa-chevron-down transition-transform duration-300 "></i>
+              </button>
+              <div id="weeklyRhythm" class="accordion-content px-5 pb-4 ">
+                <ul class="list-disc mt-2">
+                  <li>Mon/Tue → Programming & Math + Deep Learning</li>
+                  <li>Wed/Thu → NLP & LLMs + Computer Vision</li>
+                  <li>Fri → Neuroscience & SNNs</li>
+                  <li>Sat → RL & Integration</li>
+                  <li>Sun → Review & Projects</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Accordion Item 2 -->
+            <div class="border-b border-zinc-600">
+              <button class="w-full flex justify-between items-center py-4 text-left font-semibold accordion-header"
+                data-target="#phasesByYear">
+                <span>Phases by year</span>
+                <i class="fas fa-chevron-down transition-transform duration-300 "></i>
+              </button>
+              <div id="phasesByYear" class="accordion-content hidden pb-4 ">
+                <ol id="phaseList" class=" mt-2"></ol>
+                <small class="muted">You can tweak curriculum/phase text inside this file
+                  later.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Enhanced GitHub-style Contribution Heatmap -->
+    <div class="heatmap-section mt-8">
+      <div class="card">
+        <div class="head">
+          <h2>3-Year Activity Overview</h2>
+          <div class="row">
+            <select id="yearSelector" class="btn">
+              <option value="current">Current Year</option>
+              <option value="all">All 3 Years</option>
+            </select>
+            <button id="heatmapInfo" class="btn icon" title="How to read this chart">
+              <i class="fa-solid fa-info-circle"></i>
+            </button>
+          </div>
+        </div>
+        <div class="body">
+          <!-- Year navigation for multi-year view -->
+          <div id="yearNavigation" class="hidden mb-4">
+            <div class="flex items-center justify-between">
+              <button id="prevYear" class="btn">
+                <i class="fa-solid fa-chevron-left"></i> Previous Year
+              </button>
+              <span id="currentYearDisplay" class="font-semibold"></span>
+              <button id="nextYear" class="btn">
+                Next Year <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Heatmap container -->
+          <div class="heatmap-container">
+            <!-- Months row -->
+            <div class="months-row" id="monthsRow"></div>
+            
+            <!-- Main heatmap grid -->
+            <div class="heatmap-grid-container">
+              <!-- Day labels -->
+              <div class="day-labels">
+                <span>Mon</span>
+                <span>Wed</span>
+                <span>Fri</span>
+              </div>
+              
+              <!-- Contribution graph -->
+              <div class="heatmap-graph" id="heatmapGraph"></div>
+            </div>
+            
+            <!-- Legend -->
+            <div class="heatmap-legend">
+              <span class="legend-text">Less</span>
+              <div class="legend-boxes">
+                <div class="legend-box level-0" title="0 tasks"></div>
+                <div class="legend-box level-1" title="1 task"></div>
+                <div class="legend-box level-2" title="2 tasks"></div>
+                <div class="legend-box level-3" title="3 tasks"></div>
+                <div class="legend-box level-4" title="4+ tasks"></div>
+              </div>
+              <span class="legend-text">More</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Day Details Section (Hidden by default) -->
+      <div id="dayDetails" class="card mt-4 hidden">
+        <div class="head">
+          <h2 id="dayDetailsTitle">Day Details</h2>
+          <button id="closeDayDetails" class="btn ghost">
+            <i class="fa-solid fa-times"></i>
+          </button>
+        </div>
+        <div class="body">
+          <div id="dayDetailsContent">
+            <!-- Dynamic content will be inserted here -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Tooltip -->
+      <div id="heatmapTooltip" class="heatmap-tooltip hidden">
+        <div class="tooltip-content"></div>
+      </div>
+    </div>
+      <script src="app.js"></script>
+      <!-- Notes modal -->
+      <div id="notesModal" class="card hidden" style="position:fixed;inset:12% 10%;z-index:60;max-width:820px;margin:auto;border-radius:12px;">
+        <div class="head">
+          <h2>Notes</h2>
+          <div class="row">
+            <button id="saveNotes" class="btn">Save</button>
+            <button id="clearNotes" class="btn ghost">Clear</button>
+            <button id="closeNotes" class="btn ghost"><i class="fa-solid fa-times"></i></button>
+          </div>
+        </div>
+        <div class="body" style="height:70%;display:flex;flex-direction:column;">
+          <textarea id="notesTextarea" placeholder="Write anything you want to remember..." style="flex:1;resize:vertical;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--brand);color:var(--sub);font-size:14px;line-height:1.5;"></textarea>
+          <div style="margin-top:12px;text-align:right;color:var(--muted);font-size:12px;">Notes are saved locally in your browser.</div>
+        </div>
+      </div>
+</body>
+
+</html>
+
